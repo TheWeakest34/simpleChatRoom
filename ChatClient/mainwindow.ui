@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>600</width>
-    <height>450</height>
+    <width>520</width>
+    <height>390</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -111,7 +111,11 @@ border-radius:25px;
                  <item>
                   <layout class="QVBoxLayout" name="verticalLayout">
                    <item>
-                    <widget class="QLineEdit" name="IPAddress"/>
+                    <widget class="QLineEdit" name="IPAddress">
+                     <property name="text">
+                      <string>127.0.0.1</string>
+                     </property>
+                    </widget>
                    </item>
                    <item>
                     <widget class="QLineEdit" name="UserName"/>
