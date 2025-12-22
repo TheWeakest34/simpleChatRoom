@@ -45,12 +45,16 @@ void MainWindow::on_btQuit_clicked()
 
 void MainWindow::on_btLogin_clicked()
 {
+    if(ui->UserName->text().isEmpty()){   //用户名为空时
+        ui->errorLabel->setText("\t            User Name Is Empty");
+        ui->errorLabel->setStyleSheet("QLabel { color : red; }");
+        return;
+    }
     m_chatClient->connectToServer(QHostAddress(ui->IPAddress->text()),1967);
 }
 
 void MainWindow::connectedToServer()
 {
-    ui->stackedWidget->setCurrentWidget(ui->ChatPage);
     m_chatClient->sendMessage(ui->UserName->text(),"login");
 }
 
@@ -87,6 +91,7 @@ void MainWindow::jsonReceived(const QJsonObject &docObj)
         if(userNameVal.isNull() || !userNameVal.isString())
             return;
 
+        ui->stackedWidget->setCurrentWidget(ui->ChatPage);
         userJoined(userNameVal.toString());
     }
     else if(typeVal.toString().compare("userDisconnected",Qt::CaseInsensitive) == 0){
