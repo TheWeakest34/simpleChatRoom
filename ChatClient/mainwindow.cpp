@@ -50,6 +50,8 @@ void MainWindow::on_btLogin_clicked()
         ui->errorLabel->setStyleSheet("QLabel { color : red; }");
         return;
     }
+
+    m_chatClient->disconnectFromHost();
     m_chatClient->connectToServer(QHostAddress(ui->IPAddress->text()),1967);
 }
 
@@ -91,6 +93,7 @@ void MainWindow::jsonReceived(const QJsonObject &docObj)
         if(userNameVal.isNull() || !userNameVal.isString())
             return;
 
+        ui->errorLabel->clear();
         ui->stackedWidget->setCurrentWidget(ui->ChatPage);
         userJoined(userNameVal.toString());
     }
@@ -129,22 +132,3 @@ void MainWindow::userListReceived(const QStringList &list)
     ui->userListWidget->clear();
     ui->userListWidget->addItems(list);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
