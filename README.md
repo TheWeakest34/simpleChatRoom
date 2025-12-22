@@ -1,2 +1,2 @@
 # simpleChatRoom
-It's just a simple char room
+It's just a simple chat room
