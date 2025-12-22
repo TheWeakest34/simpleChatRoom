@@ -20,7 +20,6 @@ void ChatServer::incomingConnection(qintptr socketDescriptor)
             std::bind(&ChatServer::userDisconnected,this,worker));
 
     m_clients.append(worker);
-    emit logMessage("新的用户连接上了");
 }
 
 void ChatServer::broadcast(const QJsonObject &message)
@@ -74,6 +73,7 @@ void ChatServer::jsonReceived(ServerWorker *sender, const QJsonObject &docObj)
             return;
         }
 
+        emit logMessage("新的用户连接上了");
         m_UserNames.insert(userName);
         sender->setUserName(userName);
         QJsonObject connectedMessage;
