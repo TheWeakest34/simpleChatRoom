@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QTcpServer>
+#include <QSet>
 #include "serverworker.h"
 
 class ChatServer : public QTcpServer
@@ -10,6 +11,9 @@ class ChatServer : public QTcpServer
     Q_OBJECT
 public:
     explicit ChatServer(QObject *parent = nullptr);
+
+private:
+    QSet<QString> m_UserNames;
 
 protected:
     void incomingConnection(qintptr socketDescriptor) override;

@@ -42,6 +42,10 @@ public:
     QSpacerItem *horizontalSpacer;
     QFrame *LoginFrame;
     QGridLayout *gridLayout_2;
+    QHBoxLayout *horizontalLayout_2;
+    QSpacerItem *horizontalSpacer_3;
+    QPushButton *btLogin;
+    QSpacerItem *horizontalSpacer_4;
     QHBoxLayout *horizontalLayout;
     QVBoxLayout *verticalLayout_2;
     QLabel *label_2;
@@ -49,11 +53,7 @@ public:
     QVBoxLayout *verticalLayout;
     QLineEdit *IPAddress;
     QLineEdit *UserName;
-    QSpacerItem *verticalSpacer;
-    QHBoxLayout *horizontalLayout_2;
-    QSpacerItem *horizontalSpacer_3;
-    QPushButton *btLogin;
-    QSpacerItem *horizontalSpacer_4;
+    QLabel *errorLabel;
     QSpacerItem *horizontalSpacer_2;
     QSpacerItem *verticalSpacer_3;
     QWidget *ChatPage;
@@ -121,6 +121,24 @@ public:
         LoginFrame->setFrameShadow(QFrame::Shadow::Raised);
         gridLayout_2 = new QGridLayout(LoginFrame);
         gridLayout_2->setObjectName("gridLayout_2");
+        horizontalLayout_2 = new QHBoxLayout();
+        horizontalLayout_2->setObjectName("horizontalLayout_2");
+        horizontalSpacer_3 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_2->addItem(horizontalSpacer_3);
+
+        btLogin = new QPushButton(LoginFrame);
+        btLogin->setObjectName("btLogin");
+
+        horizontalLayout_2->addWidget(btLogin);
+
+        horizontalSpacer_4 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        horizontalLayout_2->addItem(horizontalSpacer_4);
+
+
+        gridLayout_2->addLayout(horizontalLayout_2, 2, 0, 1, 1);
+
         horizontalLayout = new QHBoxLayout();
         horizontalLayout->setObjectName("horizontalLayout");
         verticalLayout_2 = new QVBoxLayout();
@@ -156,27 +174,10 @@ public:
 
         gridLayout_2->addLayout(horizontalLayout, 0, 0, 1, 1);
 
-        verticalSpacer = new QSpacerItem(20, 13, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Maximum);
+        errorLabel = new QLabel(LoginFrame);
+        errorLabel->setObjectName("errorLabel");
 
-        gridLayout_2->addItem(verticalSpacer, 1, 0, 1, 1);
-
-        horizontalLayout_2 = new QHBoxLayout();
-        horizontalLayout_2->setObjectName("horizontalLayout_2");
-        horizontalSpacer_3 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
-
-        horizontalLayout_2->addItem(horizontalSpacer_3);
-
-        btLogin = new QPushButton(LoginFrame);
-        btLogin->setObjectName("btLogin");
-
-        horizontalLayout_2->addWidget(btLogin);
-
-        horizontalSpacer_4 = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
-
-        horizontalLayout_2->addItem(horizontalSpacer_4);
-
-
-        gridLayout_2->addLayout(horizontalLayout_2, 2, 0, 1, 1);
+        gridLayout_2->addWidget(errorLabel, 1, 0, 1, 1);
 
 
         horizontalLayout_3->addWidget(LoginFrame);
@@ -206,6 +207,7 @@ public:
         horizontalLayout_4->setObjectName("horizontalLayout_4");
         roomTextEdit = new QTextEdit(ChatPage);
         roomTextEdit->setObjectName("roomTextEdit");
+        roomTextEdit->setReadOnly(true);
 
         horizontalLayout_4->addWidget(roomTextEdit);
 
@@ -249,7 +251,7 @@ public:
 
         retranslateUi(MainWindow);
 
-        stackedWidget->setCurrentIndex(0);
+        stackedWidget->setCurrentIndex(1);
 
 
         QMetaObject::connectSlotsByName(MainWindow);
@@ -259,10 +261,11 @@ public:
     {
         MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "\350\201\212\345\244\251\345\256\244\345\256\242\346\210\267\347\253\257", nullptr));
         Title->setText(QCoreApplication::translate("MainWindow", "\345\234\243\345\267\242\350\201\212\345\244\251\345\256\244", nullptr));
+        btLogin->setText(QCoreApplication::translate("MainWindow", "\347\231\273\345\275\225\350\201\212\345\244\251\345\256\244", nullptr));
         label_2->setText(QCoreApplication::translate("MainWindow", "\346\234\215\345\212\241\345\231\250IP\345\234\260\345\235\200\357\274\232", nullptr));
         label_3->setText(QCoreApplication::translate("MainWindow", "\346\230\265\347\247\260\357\274\232", nullptr));
         IPAddress->setText(QCoreApplication::translate("MainWindow", "127.0.0.1", nullptr));
-        btLogin->setText(QCoreApplication::translate("MainWindow", "\347\231\273\345\275\225\350\201\212\345\244\251\345\256\244", nullptr));
+        errorLabel->setText(QString());
         btSay->setText(QCoreApplication::translate("MainWindow", "\345\217\221\351\200\201", nullptr));
         btQuit->setText(QCoreApplication::translate("MainWindow", "\351\200\200\345\207\272", nullptr));
     } // retranslateUi

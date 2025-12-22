@@ -24,8 +24,10 @@ MainWindow::~MainWindow()
 void MainWindow::on_btSay_clicked()
 {
     QString message = ui->sayLineEdit->text();
-    if(!message.isEmpty())
+    if(!message.isEmpty()){
         m_chatClient->sendMessage(message);
+        ui->sayLineEdit->clear();   //发送完消息后清空输入框
+    }
 }
 
 
@@ -74,6 +76,10 @@ void MainWindow::jsonReceived(const QJsonObject &docObj)
             return;
 
         messageReceived(senderVal.toString(),textVal.toString());
+    }
+    else if(typeVal.toString().compare("loginError",Qt::CaseInsensitive) == 0){
+        ui->errorLabel->setText("\t            User Name Repeat");
+        ui->errorLabel->setStyleSheet("QLabel { color : red; }");
     }
     else if(typeVal.toString().compare("newUser",Qt::CaseInsensitive) == 0){
         const QJsonValue userNameVal = docObj.value("userName");

@@ -65,7 +65,17 @@ void ChatServer::jsonReceived(ServerWorker *sender, const QJsonObject &docObj)
         if(userNameVal.isNull() || !userNameVal.isString())
             return;
 
-        sender->setUserName(userNameVal.toString());
+        QString userName = userNameVal.toString();
+        if(m_UserNames.contains(userName)){   //用户名已存在时
+            QJsonObject errorObj;
+            errorObj["type"] = "loginError";
+            errorObj["message"] = "User Name Repert";
+            sender->sendJson(errorObj);
+            return;
+        }
+
+        m_UserNames.insert(userName);
+        sender->setUserName(userName);
         QJsonObject connectedMessage;
         connectedMessage["type"] = "newUser";
         connectedMessage["userName"] = userNameVal.toString();
@@ -92,6 +102,7 @@ void ChatServer::userDisconnected(ServerWorker *sender)
     const QString userName = sender->getUserName();
 
     if(!userName.isEmpty()){
+        m_UserNames.remove(userName);
         QJsonObject disconnectedMessage;
         disconnectedMessage["type"] = "userDisconnected";
         disconnectedMessage["userName"] = userName;
